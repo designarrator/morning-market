@@ -221,6 +221,10 @@ footer{font-size:13px;line-height:19px;color:var(--weak)}
 @media (prefers-reduced-motion:no-preference){.node,.story{transition:opacity .2s}}
 .tk{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 a.chip{color:inherit;text-decoration:none}
+.ez-move{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.ez-move .num{font-size:24px;line-height:34px}
+.ez-big{font-size:24px;line-height:34px}
+.ez-mv{display:flex;flex-direction:column;gap:0}
+.ez-more summary{font-size:17px;line-height:27px;color:var(--sub);cursor:pointer}
 </style>
 </head><body>
 
@@ -378,6 +382,8 @@ a.chip{color:inherit;text-decoration:none}
       });
       return h+'</div>';
     }
+    var EZ=[["FOMC","미국 금리 회의"],["OPEC","석유 수출국 모임"],["하이퍼스케일러","AI 데이터센터 큰손"],["301조 관세","미국 보복 관세"]];
+    function ez(x){ var t=String(x==null?"":x); EZ.forEach(function(e){ t=t.split(e[0]).join(e[1]+"("+e[0]+")"); }); return esc(t); }
     function tossUrl(o){ var c=String(o.code||o.sym||""), m=c.match(/^(\d{6})(\.K[SQ])?$/);
       var path=m?"/stocks/A"+m[1]:"/search?query="+(c?c.replace("-","."):o.name);
       return "supertoss://securities?url="+encodeURIComponent("https://service.tossinvest.com/?nextLandingUrl="+encodeURIComponent(path))+"&clearHistory=true&swipeRefresh=true"; }
@@ -427,18 +433,23 @@ a.chip{color:inherit;text-decoration:none}
     if(!dp.hidden){ var t3='<span class="lab" style="font-weight:600">한 단계 더</span>', first=true;
       function part(title, body){ t3+='<div class="part'+(first?" first":"")+'"><span class="t">'+esc(title)+'</span>'+body+'</div>'; first=false; }
       var K=Dd.kospi||{}, lv=(Dd.kospi_levels||[]).filter(function(x){return x&&x.value;});
-      if(K.last&&(Dd.kospi_line||lv.length)){ var vals=[K.last,K.day_lo,K.week_ago].concat(lv.map(function(x){return x.value;})).filter(Boolean);
+      var more=[Dd.kospi_line,Dd.flow_line].filter(Boolean);
+      if(K.last&&!lv.length&&K.week_ago){ var wk=(K.last/K.week_ago-1)*100;
+        part("코스피, 일주일 새", '<div class="ez-move"><span class="say">'+fmt(K.week_ago,0)+' → <b>'+fmt(K.last,0)+'</b></span><b class="num '+cls(wk)+'">'+pct(wk,1)+'</b></div>'+(K.chg!=null?'<p class="say">하루 사이에는 '+pct(K.chg,1)+' 움직였어요.</p>':'')); }
+      else if(K.last&&(Dd.kospi_line||lv.length)){ var vals=[K.last,K.day_lo,K.week_ago].concat(lv.map(function(x){return x.value;})).filter(Boolean);
         var lo=Math.min.apply(null,vals), hi=Math.max.apply(null,vals), pad=(hi-lo)*0.08||50;
         var mks=[[K.last,"오늘 "+fmt(K.last,0),"pri","up"],[K.day_lo,"장중 저점","tick","dn"],[K.week_ago,"일주일 전","tick","dn"]];
         var lvv=lv.map(function(x){return x.value;}), band=lvv.length?[Math.min.apply(null,lvv),Math.max.apply(null,lvv)]:null;
         if(band) mks.push([(band[0]+band[1])/2,"전망 바닥","tick","up"]);
         var lvtxt=lv.length?'<p class="lab">전망 바닥(빨간 띠): '+lv.map(function(x){return esc(x.label)+' '+fmt(x.value,0);}).join(" · ")+'</p>':'';
-        part("코스피, 어디까지 빠질까", gauge(lo-pad,hi+pad,mks,band)+lvtxt+(Dd.kospi_line?'<p class="say">'+esc(Dd.kospi_line)+'</p>':'')); }
+        part("코스피, 어디까지 빠질까", gauge(lo-pad,hi+pad,mks,band)+lvtxt); }
       var F=Dd.flows||{}, fk=Object.keys(F);
-      if(fk.length){ part("돈은 어디로 갔나", '<div class="flow3">'+fk.map(function(k){var v=F[k];return '<div class="tl"><span class="lab">'+esc(k)+'</span><b class="'+cls(v)+'">'+(v>0?"▲ ":v<0?"▼ ":"")+fmt(Math.abs(v),1)+'%</b></div>';}).join("")+'</div>'+(Dd.flow_line?'<p class="say">'+esc(Dd.flow_line)+'</p>':'')); }
+      if(fk.length){ part("돈은 어디로 갔나", '<div class="flow3">'+fk.map(function(k){var v=F[k];return '<div class="tl"><span class="lab">'+esc(k)+'</span><b class="'+cls(v)+'">'+(v>0?"▲ ":v<0?"▼ ":"")+fmt(Math.abs(v),1)+'%</b></div>';}).join("")+'</div>'+(function(){ var up=fk.filter(function(k){return F[k]>0;}), dn=fk.filter(function(k){return F[k]<0;});
+        return '<p class="say">'+(up.length?'오른 곳: '+esc(up.join(", ")):'오른 곳 없음')+'<br>'+(dn.length?'내린 곳: '+esc(dn.join(", ")):'내린 곳 없음')+'</p>'; })()); }
       var Cm=Dd.compare; if(Cm&&Cm.a&&Cm.b){ var mx=Math.max(Math.abs(Cm.a.value),Math.abs(Cm.b.value))*1.1||1;
         part(Cm.title||"증권사 원문", '<div class="cmp"><div class="r"><span class="lab">'+esc(Cm.a.label)+'</span><div class="bar"><i style="width:'+(Math.abs(Cm.a.value)/mx*100)+'%;background:var(--sub)"></i></div><b class="num">'+fmt(Cm.a.value,1)+esc(Cm.unit||"")+'</b></div><div class="r"><span class="lab">'+esc(Cm.b.label)+'</span><div class="bar"><i style="width:'+(Math.abs(Cm.b.value)/mx*100)+'%;background:var(--up)"></i></div><b class="num">'+fmt(Cm.b.value,1)+esc(Cm.unit||"")+'</b></div></div>'+(Cm.line?'<p class="say">'+esc(Cm.line)+'</p>':'')); }
-      if((Dd.week||[]).length) part("이번 주 볼 것", '<div class="when">'+Dd.week.map(function(w){return '<div class="w"><span class="d">'+esc(w.when)+'</span><span class="say">'+esc(w.what)+'</span></div>';}).join("")+'</div>');
+      if((Dd.week||[]).length) part("이번 주 볼 것", '<div class="when">'+Dd.week.map(function(w){return '<div class="w"><span class="d">'+esc(w.when)+'</span><span class="say">'+ez(w.what)+(w.why?'<br><span class="lab">'+ez(w.why)+'</span>':'')+'</span></div>';}).join("")+'</div>');
+      if(more.length) t3+='<details class="ez-more"><summary>증권사 의견까지 보기</summary>'+more.map(function(x){return '<p class="say">'+ez(x)+'</p>';}).join("")+'</details>';
       dp.innerHTML=t3; }
     var rs=document.getElementById("rising"), R=B.rising||[], RM=B.rising_more||[];
     document.getElementById("rising-sec").hidden=!(R.length||RM.length); rs.innerHTML="";
@@ -565,9 +576,12 @@ a.chip{color:inherit;text-decoration:none}
       }
       function sh(d){ return esc(String(d||"").slice(5).replace("-","/")); }
       function dday(d){ var n=Math.round((new Date(d)-new Date(B.date))/864e5); return isNaN(n)?"":(n>0?"D-"+n:(n===0?"D-day":"기한 지남")); }
-      // 1) 오늘 판 변화
-      if((BP.moves||[]).length){ tb+='<div class="box"><span class="t">오늘 판 변화</span>'+BP.moves.map(function(m){
-        return '<div class="bp-mv">'+chipA(m.who)+'<span class="say">'+esc(m.what)+'</span></div>';}).join("")+'</div>'; }
+      // 1) 30초 요약(11/30 다혜: 지하철에서 읽기 쉽게) — 나머지는 «전체 보기»에 그대로
+      var VD={"하락 속 반등":"오르고 있지만 안심은 일러요","바닥 다지는 중":"바닥을 다지는 중이에요","상승 전환 확인":"오름세로 돌아섰어요"}, top='';
+      if(BP.verdict) top+='<div class="box"><span class="t">지금 시장은</span><b class="ez-big">'+esc(VD[BP.verdict]||BP.verdict)+'</b></div>';
+      if((BP.easy||[]).length) top+='<div class="box"><span class="t">오늘 판, 세 줄</span>'+BP.easy.slice(0,3).map(function(x){return '<p class="say">'+ez(x)+'</p>';}).join("")+(BP.me?'<p class="say"><b>나한테는</b> '+ez(BP.me)+'</p>':'')+'</div>';
+      if((BP.moves||[]).length) top+='<div class="box"><span class="t">오늘 움직인 곳</span>'+BP.moves.map(function(m){
+        return '<div class="ez-mv"><b class="say">'+ez(m.who)+'</b><span class="say">'+ez(m.what)+'</span></div>';}).join("")+'</div>';
       // 2) 큰 축 지도
       tb+='<div class="box"><span class="t">큰 축 7개 · 지금 앉은 꼭짓점</span>'+axMap()+'<div class="bp-axes">';
       (BP.axes||[]).forEach(function(x){ var here=AC.filter(function(c){return c.axis===x.name;});
@@ -609,7 +623,7 @@ a.chip{color:inherit;text-decoration:none}
         '<dl class="bp-dl"><dt>원함</dt><dd>'+esc(a.wants)+'</dd><dt>수단</dt><dd>'+esc(a.levers)+'</dd><dt>압박</dt><dd>'+esc(a.pressure)+'</dd><dt>최근</dt><dd>'+esc(a.recent)+'</dd><dt>다음 수</dt><dd>'+esc(a.next)+'</dd></dl></div>'; });
       tb+='</div></details>';
       if(BP.today) tb+='<p class="lab">'+esc(BP.today)+'</p>';
-      bp.innerHTML=tb;
+      bp.innerHTML=top+'<details class="ez-more"><summary>판 지도 전체 보기</summary><div style="display:flex;flex-direction:column;gap:16px;margin-top:12px">'+tb+'</div></details>';
     }
     var rc=document.getElementById("recall"); rc.innerHTML="";
     var hasRecall = B.recall && B.recall.from;
