@@ -86,7 +86,7 @@ section{display:flex;flex-direction:column;gap:16px}
 .chip i{font-style:normal}
 .sec .pk{font-size:13px;line-height:19px;color:var(--sub)}
 .concept{background:var(--card);border-radius:var(--r-card);padding:20px;display:flex;flex-direction:column;gap:12px}
-.concept .cn{font-size:24px;line-height:34px;font-weight:700;letter-spacing:-0.02em}
+.concept .cn{font-size:20px;line-height:30px;font-weight:700;letter-spacing:-0.02em}
 .concept .one{color:var(--pri);font-weight:600}
 .concept .td{font-size:13px;line-height:19px;color:var(--sub)}
 .quiz{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:12px}
@@ -142,12 +142,12 @@ blockquote .by{font-size:13px;line-height:19px;color:var(--sub)}
 .cardx{background:var(--card);border-radius:var(--r-card);padding:20px;display:flex;flex-direction:column;gap:16px}
 .lab{font-size:13px;line-height:19px;color:var(--sub)}
 .say{font-size:17px;line-height:27px}
-.hd2{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.hd2>div{min-width:0;flex:1}.hd2>b{white-space:nowrap;font-size:24px;line-height:34px}
+.hd2{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.hd2>div{min-width:0;flex:1}.hd2>b{white-space:nowrap;font-size:20px;line-height:30px}
 .tiles3{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px}
 .tiles2{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .tl{background:var(--subtle);border-radius:var(--r-btn);padding:12px;display:flex;flex-direction:column;gap:4px;min-width:0}
 .tl b{font-size:17px;line-height:27px}
-.tl .v{font-size:24px;line-height:34px;font-weight:700;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+.tl .v{font-size:20px;line-height:30px;font-weight:700;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
 .box{background:var(--subtle);border-radius:var(--r-btn);padding:12px 16px;display:flex;flex-direction:column;gap:8px}
 .box.warn{background:var(--up-s)}
 .bp-c{background:var(--line);display:inline-flex;align-items:center;gap:4px}
@@ -221,45 +221,57 @@ footer{font-size:13px;line-height:19px;color:var(--weak)}
 @media (prefers-reduced-motion:no-preference){.node,.story{transition:opacity .2s}}
 .lk{color:inherit;text-decoration:underline;text-decoration-color:var(--grey-500);text-underline-offset:4px;position:relative}
 a.chip{color:inherit;text-decoration:none}
-.ez-move{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.ez-move .num{font-size:24px;line-height:34px}
-.ez-big{font-size:24px;line-height:34px}
-.ez-mv{display:flex;flex-direction:column;gap:0}
 .step{align-self:flex-start;font-size:13px;line-height:19px;font-weight:600;color:var(--pri);background:var(--pri-s);border-radius:999px;padding:4px 12px}
 .grp{display:flex;flex-direction:column;gap:16px}.grp[hidden]{display:none}
 .stop{display:flex;flex-direction:column;gap:4px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}
 
-/* 칸은 두 종류만(11/30): 카드 = 모서리 20·안쪽 20·묶음 12 / 칸 = 모서리 16·안쪽 12 16·묶음 8. 설명 글은 17 */
-.wrap{gap:48px}
-section,.top,.sb,.grp{gap:12px}
+/* 키트 값표(11/30 대조)
+   글자: 페이지 제목 24/34/700 · 섹션 제목과 큰 숫자 20/30 · 본문 17/27 · 이름표 13/19(자간 0). 한 화면 3단계
+   위계: 제목 = 17/600 밝게, 설명 = 17/400 한 톤 어둡게. 같은 크기면 굵기와 밝기를 둘 다 다르게
+   간격: 섹션 32 · 묶음 16~24 · 묶음 안 8~12 · 제목과 그 설명 4
+   칸: 카드 = 모서리 20·안쪽 20 / 작은 칸 = 모서리 16·안쪽 12 16 */
+h2{font-size:20px;line-height:30px;font-weight:600}
+h3,.node .what,.sec .hd b{font-weight:600}
+.wrap{gap:32px}
+section,.sb,.grp,.top{gap:12px}.top{gap:16px}
 .sb{display:flex;flex-direction:column;min-width:0}.sb[hidden]{display:none}
 #stories,#rising{gap:12px!important}
-.stepsec{gap:20px}.sh{display:flex;flex-direction:column;gap:8px}
+.stepsec{gap:16px}.sh{display:flex;flex-direction:column;gap:8px}.sh h2+.bridge{margin-top:-4px}
 .cardx,.story,.concept,.recall,blockquote,.todo,.sec{border-radius:var(--r-card);padding:20px;gap:12px}
 .node,.tile,.box,.tl,.review{border-radius:var(--r-btn);padding:12px 16px;gap:8px}
-.flow3 .tl,.tiles3 .tl{padding:12px 8px}
-.part{gap:8px;padding-top:16px}.part.first{padding-top:0}.cardx{gap:16px}
-.node .why,.sec .ln,.story .me,.quiz .ex,.concept .td,.term dd,.reads span{font-size:17px;line-height:27px}
-.node .why,.sec .ln{color:var(--sub)}
+.node,.todo,.tl{gap:4px}.flow3 .tl,.tiles3 .tl{padding:12px 8px}
+.cardx{gap:16px}.part{gap:8px;padding-top:16px}.part.first{padding-top:0}
+.node .why,.sec .ln,.story .plain,.story .me,.quiz .ex,.concept .td,.term dd,.reads span{font-size:17px;line-height:27px}
+.node .why,.sec .ln,.term dd,.reads span,.more .m .say,.srow .say{color:var(--sub);font-weight:400}
+.lab,.eyebrow,.legend,.tag,.chip,.step,.box .t,.part .t,.tile .name,.tile .chg,.tile details,.sec .avg,.sec .mood,.sec .pk,.story .src,.pfrow .h,.gauge .lb,blockquote .by,.recall .rf,.who .nm,.review,.review *,.tabs button,.days button,h2 small,footer,.bp-steps li,.bp-dl{letter-spacing:0}
 p,.why,.ln{text-wrap:pretty}
-h3+.lab{margin-top:-8px}.stepsec .sb>h3,.sb>.sb>h3,.grp>h3{margin-top:12px}
-.sb>.sb:first-child>h3{margin-top:0}
+.stepsec .sb>h3,.sb>.sb>h3,.grp>h3{margin-top:12px}.sb>.sb:first-child>h3{margin-top:0}.stepsec h3+.lab{margin-top:-8px}
 .three li{grid-template-columns:16px 1fr}
-.ez-move .num,.hd2>b{font-size:24px;line-height:34px}
+/* 판 지도 요약 */
+.ez-lead{font-weight:600}
+.ez-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ez-list li{display:grid;grid-template-columns:16px 1fr;gap:8px}.ez-list b{color:var(--pri);font-weight:600;font-variant-numeric:tabular-nums}
+.ez-me{background:var(--pri-s);border-radius:var(--r-btn);padding:12px 16px;margin-top:4px}.ez-me b{color:var(--pri);font-weight:600}
+.ez-mvs{display:flex;flex-direction:column;gap:12px}
+.ez-mv{display:flex;flex-direction:column;gap:0}.ez-mv b{font-weight:600}.ez-mv span{color:var(--sub)}
+.ez-move{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.ez-move .num,.hd2>b.num{font-size:20px;line-height:30px;font-weight:700;letter-spacing:-.02em}
+summary,button{letter-spacing:-.01em}.tabs button,.days button,.tile summary{letter-spacing:0}
 .path{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.path i{width:16px;height:2px;background:var(--pri);position:relative;flex:none}
 .path i::after{content:"";position:absolute;right:-2px;top:-4px;border:5px solid transparent;border-left-color:var(--pri);border-right:0}
 .path .chip{white-space:normal}
 /* 누르는 곳 44 */
 details>summary{display:flex;align-items:center;gap:4px;min-height:44px;font-size:17px;line-height:27px}
+.grp details.ez-more,.sb>details.ez-more{margin:-8px 0}.cardx>details:last-child{margin:-8px 0 -12px}
 .tile details>summary{font-size:13px;line-height:19px;margin-bottom:-12px}
 .chips{gap:8px}a.chip{position:relative;padding:8px 12px}
-a.chip::after{content:"";position:absolute;inset:-5px -4px}.lk::after,.src a::after,.reads a::after{content:"";position:absolute;inset:-12px 0}
+a.chip::after{content:"";position:absolute;inset:-5px -4px}.lk::after,.reads a::after{content:"";position:absolute;inset:-12px 0}.src a::after{content:"";position:absolute;inset:-14px 0}
 .src a,.reads a{position:relative}.reads li{gap:4px}
-.pfrow{row-gap:20px}.more{gap:20px}
+.pfrow{row-gap:20px}.more{gap:20px}.more .m{row-gap:0}
 .tabs button,.days button{min-height:44px}
-.src a::after{inset:-14px 0}.secs{gap:12px}.top{gap:16px}.tile:first-child svg circle{display:none}
 /* 숫자 칸: 첫 칸을 두 배로 → 빈칸 없음 */
-.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile:first-child{grid-column:span 2}
-.secs>.sec:last-child:nth-child(odd){grid-column:1/-1}
+.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile:first-child{grid-column:span 2}.tile:first-child svg circle{display:none}
+.secs{gap:12px}.secs>.sec:last-child:nth-child(odd){grid-column:1/-1}
 @media (min-width:560px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (min-width:1000px){
  .wrap{max-width:1040px}
@@ -481,7 +493,7 @@ a.chip::after{content:"";position:absolute;inset:-5px -4px}.lk::after,.src a::af
     if(!pf.hidden){
       var t='<span class="lab" style="font-weight:600">내 포트폴리오 근황</span>';
       if(A){ var tot=A.real||A.total, rr=A.real?A.real_ret:A.ret;
-        t+='<div class="hd2"><b class="num" style="font-size:24px;line-height:34px">'+fmt(tot,0)+'원</b><b class="num '+cls(rr)+'" style="font-size:17px;line-height:27px">'+pct(rr)+'</b></div>'+
+        t+='<div class="hd2"><b class="num" style="font-size:20px;line-height:30px">'+fmt(tot,0)+'원</b><b class="num '+cls(rr)+'" style="font-size:17px;line-height:27px">'+pct(rr)+'</b></div>'+
            '<p class="say">그냥 지수보다 <b class="'+cls(A.vs_bogle)+'">'+(A.vs_bogle>0?"+":"")+fmt(A.vs_bogle,1)+'%p</b> '+(A.vs_bogle>=0?"앞서는 중":"뒤지는 중")+'</p>'; }
       if(P.length){ t+='<div class="pfrow"><span class="h" style="text-align:left">종목</span><span class="h">어제 대비</span><span class="h">산 뒤로</span>';
         P.forEach(function(h){ t+='<span>'+tk(h)+'</span><span class="r '+cls(h.d1)+'">'+pct(h.d1,1)+'</span><span class="r '+cls(h.since||0)+'">'+(h.since==null?"–":pct(h.since,1))+'</span>'; });
@@ -678,9 +690,9 @@ a.chip::after{content:"";position:absolute;inset:-5px -4px}.lk::after,.src a::af
       // 1) 30초 요약(11/30 다혜: 지하철에서 읽기 쉽게) — 나머지는 «전체 보기»에 그대로
       var VD={"하락 속 반등":"오르고 있지만 안심은 일러요","바닥 다지는 중":"바닥을 다지는 중이에요","상승 전환 확인":"오름세로 돌아섰어요"}, top='';
       function tp(t,x){ top+='<div class="part'+(top?"":" first")+'"><span class="t">'+t+'</span>'+x+'</div>'; }
-      if(BP.verdict) tp("지금 시장은",'<b class="ez-big">'+esc(VD[BP.verdict]||BP.verdict)+'</b>');
-      if((BP.easy||[]).length) tp("오늘 판, 세 줄",BP.easy.slice(0,3).map(function(x){return '<p class="say">'+esc(x)+'</p>';}).join("")+(BP.me?'<p class="say"><b>나한테는</b> '+esc(BP.me)+'</p>':''));
-      if((BP.moves||[]).length) tp("오늘 움직인 곳",BP.moves.map(function(m){return '<div class="ez-mv"><b class="say">'+esc(m.who)+'</b><span class="say">'+esc(m.what)+'</span></div>';}).join(""));
+      if(BP.verdict) tp("지금 시장은",'<p class="say ez-lead">'+esc(VD[BP.verdict]||BP.verdict)+'</p>');
+      if((BP.easy||[]).length) tp("오늘 판, 세 줄",'<ol class="ez-list">'+BP.easy.slice(0,3).map(function(x,i){return '<li><b>'+(i+1)+'</b><span>'+esc(x)+'</span></li>';}).join("")+'</ol>'+(BP.me?'<p class="say ez-me"><b>나한테는</b> '+esc(BP.me)+'</p>':''));
+      if((BP.moves||[]).length) tp("오늘 움직인 곳",'<div class="ez-mvs">'+BP.moves.map(function(m){return '<div class="ez-mv"><b>'+esc(m.who)+'</b><span>'+esc(m.what)+'</span></div>';}).join("")+'</div>');
       top='<div class="cardx">'+top+'</div>';
       // 2) 큰 축 지도
       tb+='<div class="box"><span class="t">큰 축 7개 · 지금 앉은 꼭짓점</span>'+axMap()+'<div class="bp-axes">';
