@@ -1,0 +1,9 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>토스로 이동</title>
+<style>body{margin:0;padding:32px 20px;background:#101215;color:#fff;font-family:-apple-system,"Apple SD Gothic Neo",sans-serif;font-size:17px;line-height:27px}a{display:block;margin-top:20px;padding:16px;border-radius:16px;background:#1f8f7a;color:#fff;text-align:center;font-weight:600;text-decoration:none}</style></head><body>
+<p id="m">토스 앱을 여는 중이에요.<br>안 열리면 버튼을 눌러 주세요.</p><a id="a">토스에서 보기</a>
+<script>
+var c="";try{c=decodeURIComponent(location.hash.slice(1))}catch(e){}
+if(/^[A-Za-z0-9.\-]{1,12}$/.test(c)){var p=/^\d[0-9A-Z]{5}$/.test(c)?"/stocks/A"+c:"/search?query="+encodeURIComponent(c);
+var u="supertoss://securities?url="+encodeURIComponent("https://service.tossinvest.com/?nextLandingUrl="+encodeURIComponent(p))+"&clearHistory=true&swipeRefresh=true";
+document.getElementById("a").href=u;location.href=u}else{document.getElementById("m").textContent="종목을 찾지 못했어요. 텔레그램으로 돌아가 다시 눌러 주세요.";document.getElementById("a").remove()}
+</script></body></html>
